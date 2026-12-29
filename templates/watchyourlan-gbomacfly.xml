@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>WatchYourLAN-gbomacfly</Name>
+  <Repository>ghcr.io/gbomacfly/watchyourlan:latest</Repository>
+  <Registry>https://github.com/gbomacfly/WatchYourLAN/pkgs/container/watchyourlan</Registry>
+  <Network>host</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gbomacfly/WatchYourLAN/issues</Support>
+  <Project>https://github.com/gbomacfly/WatchYourLAN</Project>
+  <ReadMe>https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html</ReadMe>
+  <Overview>Lightweight network IP scanner with a web GUI in English and German. Lists all devices in your network, notifies you about new ones, records when they were online, scans ports and exports data to InfluxDB2 and Prometheus.
+
+This is a maintained fork of aceberg/WatchYourLAN with a redesigned interface that also works on phones, tags, saved port scans with service banners, custom vendor names and an automatically updated vendor database.
+
+WatchYourLAN has no login of its own, so do not make it reachable from the internet.</Overview>
+  <Category>Network:Management Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8840]</WebUI>
+  <Icon>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/logo.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-light.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-dark.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png</Screenshot>
+  <License>MIT</License>
+  <ExtraSearchTerms>arp arp-scan network scanner lan devices presence</ExtraSearchTerms>
+  <Requires>The network type must stay on Host, because arp-scan needs direct access to the network interface.</Requires>
+  <Config Name="Interfaces" Target="IFACES" Default="br0" Mode="" Description="Network interfaces to scan, separated by spaces. Usually br0, or bond0 or eth0 if bridging is off. See Settings, Network Settings." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/data/WatchYourLAN" Default="/mnt/user/appdata/watchyourlan-gbomacfly" Mode="rw" Description="Database and configuration file" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Web GUI port" Target="8840" Default="8840" Mode="tcp" Description="Has no effect with the network type Host. The web GUI always uses port 8840 unless you change it in its own configuration." Type="Port" Display="advanced-hide" Required="false" Mask="false"/>
+</Container>
