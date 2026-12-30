@@ -6,12 +6,14 @@
   <Network>host</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/gbomacfly/WatchYourLAN/issues</Support>
+  <Support>https://forums.unraid.net/topic/201771-docker-watchyourlan-fork-netzwerkscanner-mit-weboberfl%C3%A4che-tester-gesucht/</Support>
   <Project>https://github.com/gbomacfly/WatchYourLAN</Project>
-  <ReadMe>https://gbomacfly.github.io/WatchYourLAN/INSTALLATION.html</ReadMe>
-  <Overview>Lightweight network IP scanner with a web GUI in English and German. Lists all devices in your network, notifies you about new ones, records when they were online, scans ports and exports data to InfluxDB2 and Prometheus.
+  <ReadMe>https://gbomacfly.github.io/WatchYourLAN/USER_GUIDE.html</ReadMe>
+  <Overview>Know what is in your network. WatchYourLAN regularly scans it and shows every device with its IP address, MAC address and vendor.
 
-This is a maintained fork of aceberg/WatchYourLAN with a redesigned interface that also works on phones, tags, saved port scans with service banners, custom vendor names and an automatically updated vendor database.
+Use it to get a notification when an unknown device appears (Telegram, Discord, Gotify, email and others), to see when a device was last online, to look up the address of a device, or to check which ports are open on it. It can also wake devices with Wake-on-LAN and export data to InfluxDB2 and Prometheus.
+
+This is a maintained fork of aceberg/WatchYourLAN with a redesigned web GUI in English and German that also works on phones.
 
 WatchYourLAN has no login of its own, so do not make it reachable from the internet.</Overview>
   <Category>Network:Management Tools:Utilities</Category>
@@ -22,8 +24,8 @@ WatchYourLAN has no login of its own, so do not make it reachable from the inter
   <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-device.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/gbomacfly/WatchYourLAN/main/assets/screenshot-history.png</Screenshot>
   <License>MIT</License>
-  <ExtraSearchTerms>arp arp-scan network scanner lan devices presence</ExtraSearchTerms>
-  <Requires>The network type must stay on Host, because arp-scan needs direct access to the network interface.</Requires>
+  <ExtraSearchTerms>arp arp-scan network scanner lan devices presence new device alert</ExtraSearchTerms>
+  <Requires>The network type must stay on Host, because arp-scan needs direct access to the network interface. Port 8840 must be free, so stop the original WatchYourLAN first if you use it.</Requires>
   <Config Name="Interfaces" Target="IFACES" Default="br0" Mode="" Description="Network interfaces to scan, separated by spaces. Usually br0, or bond0 or eth0 if bridging is off. See Settings, Network Settings." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Data" Target="/data/WatchYourLAN" Default="/mnt/user/appdata/watchyourlan-gbomacfly" Mode="rw" Description="Database and configuration file" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Web GUI port" Target="8840" Default="8840" Mode="tcp" Description="Has no effect with the network type Host. The web GUI always uses port 8840 unless you change it in its own configuration." Type="Port" Display="advanced-hide" Required="false" Mask="false"/>

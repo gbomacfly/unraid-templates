@@ -19,4 +19,4 @@ wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.
 
 Öffne danach **Docker > Add Container** und wähle unter **Template** den Eintrag **WatchYourLAN-gbomacfly**. Prüfe die Schnittstelle und klicke auf **Apply**.
 
-Die Vorlage wurde noch nicht auf einem echten Unraid-Server getestet. Wenn du sie ausprobierst, sag uns bitte, ob es geklappt hat, und melde Probleme in den [Issues von WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN/issues).
+Die Vorlage wurde auf einem echten Unraid-Server getestet. Melde Probleme bitte in den [Issues von WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN/issues).
