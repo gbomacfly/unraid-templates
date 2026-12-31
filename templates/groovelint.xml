@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>groovelint</Name>
+  <Repository>ghcr.io/gbomacfly/groovelint:latest</Repository>
+  <Registry>https://github.com/gbomacfly/groovelint/pkgs/container/groovelint</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gbomacfly/groovelint/issues</Support>
+  <Project>https://github.com/gbomacfly/groovelint</Project>
+  <ReadMe>https://gbomacfly.github.io/groovelint/</ReadMe>
+  <Overview>Your music library, in order. groovelint finds what is wrong in a music collection and fixes it after a preview: missing tags and covers, different spellings of artists and genres, duplicates, damaged files and files in the wrong folder.
+
+It compares albums with MusicBrainz, sorts new music into folders, and tells players such as Navidrome, Plex or Jellyfin when something has changed. Every change can be undone. The web UI is in English and German.
+
+It only reads your music until you set the access mode of the music folder to Read/Write and allow changes under Settings, Rules and files.
+
+Without a password, everybody in your network can use groovelint. Set one under Settings, Login.
+
+All code was written by an AI (Claude, Anthropic) and has not been reviewed line by line by a human.</Overview>
+  <Category>MediaApp:Music MediaServer:Music Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:3230]</WebUI>
+  <Icon>https://raw.githubusercontent.com/gbomacfly/groovelint/main/docs/images/icon-512.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/groovelint/main/docs/images/problems-light.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/groovelint/main/docs/images/album-dark.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/groovelint/main/docs/images/matching-light.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/gbomacfly/groovelint/main/docs/images/files-dark.png</Screenshot>
+  <License>Apache-2.0</License>
+  <ExtraSearchTerms>music tagger tags id3 flac mp3 musicbrainz beets picard duplicates cover genre bpm library</ExtraSearchTerms>
+  <ExtraParams>--user 99:100 --read-only --cap-drop=ALL --security-opt=no-new-privileges</ExtraParams>
+  <Config Name="Web UI port" Target="3230" Default="3230" Mode="tcp" Description="Port of the web UI" Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Music" Target="/music" Default="/mnt/user/Music" Mode="ro" Description="The folder with your music. Read-only at first. For changes, set the access mode to Read/Write and allow them in groovelint under Settings, Rules and files." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/groovelint" Mode="rw" Description="Database and settings" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Backup" Target="/backup" Default="/mnt/user/backups/groovelint" Mode="rw" Description="Backups of the database and the settings, every night. Not of your music. Best on another disk than Config." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Hours between scans" Target="GROOVELINT_SCAN_HOURS" Default="6" Mode="" Description="How often groovelint looks for new and changed files. 0 means only on request." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

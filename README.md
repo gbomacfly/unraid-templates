@@ -6,6 +6,7 @@ Templates for [Unraid Community Applications](https://ca.unraid.net/).
 
 | App | Description |
 | --- | --- |
+| [groovelint](templates/groovelint.xml) | Finds problems in a music collection and fixes them: tags, covers, duplicates, sorting. [Project](https://github.com/gbomacfly/groovelint) |
 | [WatchYourLAN-gbomacfly](templates/watchyourlan-gbomacfly.xml) | Network IP scanner with web GUI, fork of aceberg/WatchYourLAN. [Project](https://github.com/gbomacfly/WatchYourLAN) |
 
 ## Trying a template before it is in Community Applications
@@ -19,4 +20,13 @@ wget -O /boot/config/plugins/dockerMan/templates-user/my-WatchYourLAN-gbomacfly.
 
 Then open **Docker > Add Container** and choose **WatchYourLAN-gbomacfly** under **Template**. Check the interface and click **Apply**.
 
-The template has been tested on a real Unraid server. Please report problems in the [WatchYourLAN issues](https://github.com/gbomacfly/WatchYourLAN/issues).
+For groovelint:
+
+```sh
+wget -O /boot/config/plugins/dockerMan/templates-user/my-groovelint.xml \
+  https://raw.githubusercontent.com/gbomacfly/unraid-templates/main/templates/groovelint.xml
+```
+
+Choose **groovelint** under **Template**, check the folder with your music and click **Apply**.
+
+The template of WatchYourLAN has been tested on a real Unraid server, the one of groovelint not yet. Please report problems in the issues of [WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN/issues) or [groovelint](https://github.com/gbomacfly/groovelint/issues).
