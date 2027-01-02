@@ -8,6 +8,10 @@ Templates for [Unraid Community Applications](https://ca.unraid.net/).
 | --- | --- |
 | [WatchYourLAN-gbomacfly](templates/watchyourlan-gbomacfly.xml) | Network IP scanner with web GUI, fork of aceberg/WatchYourLAN. [Project](https://github.com/gbomacfly/WatchYourLAN) |
 
+## Installation
+
+WatchYourLAN is in [Community Applications](https://ca.unraid.net/apps/watchyourlan-gbomacfly-1wrcytp0dyb36x): open **Apps** on your Unraid server, search for **WatchYourLAN-gbomacfly** and click **Install**. The templates and the changes in the fork are written by an AI (Claude, Anthropic) and have not been reviewed line by line by a human.
+
 ## Trying a template before it is in Community Applications
 
 On your Unraid server, open a terminal and run:
